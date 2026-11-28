@@ -1,0 +1,13 @@
+diff --git a/microwakeword/test.py b/microwakeword/test.py
+index 58bd153..7052986 100644
+--- a/microwakeword/test.py
++++ b/microwakeword/test.py
+@@ -388,7 +388,7 @@ def tflite_streaming_model_roc(
+ 
+     path = os.path.join(config["train_dir"], folder)
+     with open(os.path.join(path, accuracy_name), "wt") as fd:
+-        auc = np.trapezoid(y_coordinates, x_coordinates)
++        auc = np.trapz(y_coordinates, x_coordinates)
+         auc_string = "AUC {:.5f}".format(auc)
+         logging.info(auc_string)
+         fd.write(auc_string + "\n")

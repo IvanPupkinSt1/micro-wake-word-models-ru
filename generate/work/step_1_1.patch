@@ -1,0 +1,29 @@
+diff --git a/piper_sample_generator/__main__.py b/piper_sample_generator/__main__.py
+index 3074fb5..a4664e4 100755
+--- a/piper_sample_generator/__main__.py
++++ b/piper_sample_generator/__main__.py
+@@ -71,7 +71,7 @@ def generate_samples(
+     _LOGGER.debug("Loading %s", model)
+     model_path = Path(model)
+ 
+-    torch_model = torch.load(model_path, weights_only=False)
++    torch_model = torch.load(model_path, weights_only=False, map_location=torch.device("cpu"))
+     torch_model.eval()
+     _LOGGER.info("Successfully loaded the model")
+ 
+@@ -396,9 +396,12 @@ def generate_audio(
+         x_lengths = cast(torch.LongTensor, x_lengths.to(mps_device))
+ 
+     x, m_p_orig, logs_p_orig, x_mask = model.enc_p(x, x_lengths)
+-    emb0 = model.emb_g(speaker_1)
+-    emb1 = model.emb_g(speaker_2)
+-    g = slerp(emb0, emb1, slerp_weight).unsqueeze(-1)  # [b, h, 1]
++    if hasattr(model, "emb_g"):
++        emb0 = model.emb_g(speaker_1)
++        emb1 = model.emb_g(speaker_2)
++        g = slerp(emb0, emb1, slerp_weight).unsqueeze(-1)  # [b, h, 1]
++    else:
++        g = None
+ 
+     if model.use_sdp:
+         logw = model.dp(x, x_mask, g=g, reverse=True, noise_scale=noise_scale_w)
