@@ -11,3 +11,28 @@ index 58bd153..7052986 100644
          auc_string = "AUC {:.5f}".format(auc)
          logging.info(auc_string)
          fd.write(auc_string + "\n")
+diff --git a/microwakeword/train.py b/microwakeword/train.py
+index 9eb88e7..9604237 100644
+--- a/microwakeword/train.py
++++ b/microwakeword/train.py
+@@ -151,7 +151,7 @@ def validate_nonstreaming(config, data_processor, model, test_set):
+ 
+         # Use trapezoid rule to estimate the area under the curve, then divide by 2.0 to get the average recall
+         average_viable_recall = (
+-            np.trapezoid(np.flip(y_coordinates), np.flip(x_coordinates)) / 2.0
++            np.trapz(np.flip(y_coordinates), np.flip(x_coordinates)) / 2.0
+         )
+ 
+         metrics["recall_at_no_faph"] = recall_at_no_faph
+diff --git a/microwakeword/utils.py b/microwakeword/utils.py
+index 27636e9..0edb08d 100644
+--- a/microwakeword/utils.py
++++ b/microwakeword/utils.py
+@@ -318,6 +318,7 @@ def convert_saved_model_to_tflite(
+         stride = config["stride"]
+ 
+         for spectrogram in sample_fingerprints:
++            spectrogram = spectrogram[:(spectrogram.shape[0] // stride) * stride]
+             assert spectrogram.shape[0] % stride == 0
+ 
+             for i in range(0, spectrogram.shape[0] - stride, stride):

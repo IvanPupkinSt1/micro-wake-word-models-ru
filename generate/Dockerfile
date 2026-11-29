@@ -43,5 +43,4 @@ WORKDIR /work
 EXPOSE 22
 
 # Запускаем SSH-сервер
-# Запускаем интерактивную оболочку по умолчанию
-CMD ["sh", "-c", "/usr/sbin/sshd && bash"]
+CMD ["/usr/sbin/sshd", "-D"]

@@ -5,7 +5,6 @@ OUTPUT_DIR = "audioset_dear_negative"
 VARIATIONS = [
     "дорога",
     "дорогу",
-    "дорогой",
     "дорогие",
     "дорогих",
     "дорогим",

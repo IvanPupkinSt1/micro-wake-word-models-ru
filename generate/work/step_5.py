@@ -42,40 +42,24 @@ config["train_dir"] = (
 config["features"] = [
     {
         "features_dir": f"audioset_{name}_positive_augmented",
-        "sampling_weight": 5.0,
         "penalty_weight": 1.0,
+        "sampling_weight": 5.0,
         "truth": True,
         "truncation_strategy": "truncate_start",
         "type": "mmap",
     },
     {
         "features_dir": f"audioset_{name}_negative_augmented",
-        "sampling_weight": 4.0,
         "penalty_weight": 1.5,
-        "truth": False,
-        "truncation_strategy": "random",
-        "type": "mmap",
-    },
-    {
-        "features_dir": f"audioset/ru_speech",
         "sampling_weight": 5.0,
-        "penalty_weight": 1.0,
-        "truth": False,
-        "truncation_strategy": "random",
-        "type": "mmap",
-    },
-    {
-        "features_dir": f"audioset/no_speech",
-        "sampling_weight": 3.0,
-        "penalty_weight": 1.0,
         "truth": False,
         "truncation_strategy": "random",
         "type": "mmap",
     },
     { # Only used for validation and testing
         "features_dir": "audioset/ru_eval",
-        "sampling_weight": 0.0,
         "penalty_weight": 1.0,
+        "sampling_weight": 0.0,
         "truth": False,
         "truncation_strategy": "split",
         "type": "mmap",
@@ -84,35 +68,35 @@ config["features"] = [
 
 # Number of training steps in each iteration - various other settings are configured as lists that corresponds to different steps
 config["training_steps"] = [
-    10000, 10000, 5000
-]
-
-# Penalizing weight for incorrect class predictions - lists that correspond to training steps
-config["positive_class_weight"] = [
-    1, 1, 1
-]
-config["negative_class_weight"] = [
-    4, 5, 5
+    8000, 4000
 ]
 
 config["learning_rates"] = [
-    0.001, 0.0003, 0.0001
+    0.001, 0.0002
 ]  # Learning rates for Adam optimizer - list that corresponds to training steps
+
+# Penalizing weight for incorrect class predictions - lists that correspond to training steps
+config["positive_class_weight"] = [
+    2, 2
+]
+config["negative_class_weight"] = [
+    4, 4
+]
 
 config["batch_size"] = 128
 
-config["time_mask_max_size"] = [
-    10, 5, 0
+config["freq_mask_count"] = [
+    1, 0
 ]  # SpecAugment - list that corresponds to training steps
-config["time_mask_count"] = [
-    1, 1, 0
+config["freq_mask_max_size"] = [
+    4, 0
 ]  # SpecAugment - list that corresponds to training steps
 
-config["freq_mask_max_size"] = [
-    5, 3, 0
+config["time_mask_count"] = [
+    1, 0
 ]  # SpecAugment - list that corresponds to training steps
-config["freq_mask_count"] = [
-    1, 1, 0
+config["time_mask_max_size"] = [
+    8, 0
 ]  # SpecAugment - list that corresponds to training steps
 
 config["eval_step_interval"] = (
@@ -134,9 +118,8 @@ config["clip_duration_ms"] = (
 #   - "false_negative_rate" - false negative rate of validation set
 #   - "ambient_false_positives" - count of false positives from the split validation_ambient set
 #   - "ambient_false_positives_per_hour" - estimated number of false positives per hour on the split validation_ambient set
-config["target_minimization"] = 0.5
-config["minimization_metric"] = None  # Set to None to disable
-
+config["target_minimization"] = 0.8
+config["minimization_metric"] = None
 config["maximization_metric"] = "average_viable_recall"
 
 with open(os.path.join("training_parameters.yaml"), "w") as file:
