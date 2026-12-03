@@ -2,15 +2,15 @@
   "type": "micro",
   "wake_word": "Марфуша",
   "author": "NoBody",
-  "website": "",
+  "website": "https://github.com/micro-wake-word-models-ru",
   "model": "marfusha.tflite",
   "trained_languages": ["ru"],
   "version": 2,
   "micro": {
-    "probability_cutoff": 0.993,
-    "sliding_window_size": 8,
+    "probability_cutoff": 0.98,
+    "sliding_window_size": 5,
     "feature_step_size": 10,
-    "tensor_arena_size": 22560,
+    "tensor_arena_size": 28000,
     "minimum_esphome_version": "2024.7"
   }
 }
